@@ -87,6 +87,11 @@ jobs:
       actions: write
 ```
 
+**PHP-Version festschreiben:** `composer.json` braucht `config.platform.php` (z. B. `8.3.0`, die PHP-Version des
+Builds in `deploy.yml` bzw. des Servers). Sonst wählt Composer Pakete für die PHP-Version des Runners, die auf dem
+Server nicht laufen – der Workflow verweigert deshalb ohne diese Angabe jedes Update.
+Einmal lokal: `ddev composer config platform.php 8.3.0 && ddev composer update --lock`.
+
 Voraussetzungen: Der Deploy-Workflow (Standard `deploy.yml`, Input `deploy-workflow`) muss `workflow_dispatch` haben,
 `dev`, `staging` und `main` dürfen nicht gegen direkte Pushes geschützt sein. Standard-Branch des Repos = der Branch,
 auf dem gearbeitet wird (mit Testseite `dev`), damit der Audit diesen Stand prüft.

@@ -141,3 +141,11 @@ cat <<EOF
      Update erst dorthin, Live nur nach grünem Staging-Deployment.
    - Lokal vor dem Weiterarbeiten: git pull und ddev composer install (der Bot committet wie ein Kollege)
 EOF
+if ! python3 -I -c 'import json, sys; sys.exit(0 if json.load(open(sys.argv[1])).get("config", {}).get("platform", {}).get("php") else 1)' "$PROJEKT/composer.json"; then
+cat <<EOF
+
+!! composer.json schreibt keine PHP-Version fest – ohne sie verweigert update.yml jedes Update.
+   Einmal im Projekt (Version = PHP des Builds in deploy.yml bzw. des Servers):
+   ddev composer config platform.php $PHP.0 && ddev composer update --lock
+EOF
+fi
