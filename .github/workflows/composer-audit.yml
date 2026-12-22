@@ -13,6 +13,10 @@ on:
         description: PHP-Version des Projekts
         type: string
         default: '8.4'
+    secrets:
+      COMPOSER_AUTH:
+        description: 'Lesezugriff auf private Pakete als JSON mit github-oauth. Im Projekt per "secrets: inherit" weitergeben.'
+        required: false
 
 jobs:
   audit:
@@ -20,6 +24,8 @@ jobs:
     permissions:
       contents: read
       issues: write
+    env:
+      COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
     steps:
       - uses: actions/checkout@v7
 

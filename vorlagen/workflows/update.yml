@@ -18,6 +18,7 @@ jobs:
     with:
       php-version: '__PHP__'
       live: ${{ vars.AUTO_UPDATE_LIVE == 'true' }}
+    secrets: inherit
     permissions:
       contents: write
       actions: write

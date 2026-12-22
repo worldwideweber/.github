@@ -33,6 +33,7 @@ jobs:
     uses: worldwideweber/.github/.github/workflows/composer-audit.yml@main
     with:
       php-version: '8.4'
+    secrets: inherit
     permissions:
       contents: read
       issues: write
