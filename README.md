@@ -110,6 +110,12 @@ bin/monitoring-einrichten.sh ~/projects/kunde/kunde --uptime "Kunde GmbH" https:
 
 - Vorhandene Dateien bleiben unverändert, eine schon überwachte URL wird nicht doppelt eingetragen.
 - Vor jedem Commit fragt das Skript nach. Das Projekt pushst du selbst, das Uptime-Repo pusht es nach dem „j“.
+- Dateiprüfung für www-monitor: Steht `worldwideweber/www-monitor-client` ab 1.2 in der `composer.lock`, bindet das
+  Skript das Deployer-Rezept der Extension in `deploy.php` ein (hinter `Load([...]);`) und ergänzt in
+  `.github/workflows/deploy.yml` die Variable `WWW_MONITOR_MANIFEST` im Schritt "Deployen" sowie den Schritt
+  "Prüfliste für www-monitor" (Artefakt `www-monitor-manifest`). Damit vergleicht das Dashboard die Dateien auf dem
+  Server mit dem Deployment. Ältere oder fehlende Extension: erst `ddev composer update worldwideweber/www-monitor-client`.
+  Eigener Commit, ebenfalls mit Nachfrage.
 - Danach von Hand auf GitHub: Dependabot alerts einschalten, Watch einstellen, Audit und Update einmal starten.
 - Eine vorhandene `dependabot.yml` mit Composer-Eintrag wird durch die Vorlage ersetzt (für TYPO3 funktioniert
   Composer dort nicht); andere bleiben unverändert.
